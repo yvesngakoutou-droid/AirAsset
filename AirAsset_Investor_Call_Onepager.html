@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Asset — Investor Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0D1B2A;
+    --bg:      #111E2D;
+    --teal:    #1D9E75;
+    --teal-l:  #5DCAA5;
+    --teal-dim:#0F6E56;
+    --amber:   #E8A020;
+    --amber-l: #F5C842;
+    --white:   #F2EFE8;
+    --gray:    #8A9BAD;
+    --card:    #162030;
+    --border:  #1D3450;
+  }
+
+  html, body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 48px 72px;
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  .brand span {
+    color: var(--gray);
+    margin: 0 8px;
+  }
+
+  .doc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal-l);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+  /* ── THREE TRUTHS ── */
+  .truths {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .truth {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    transition: border-color 0.25s;
+  }
+  .truth:hover { border-color: var(--teal-dim); }
+  .truth:first-child { border-left: 3px solid var(--teal); }
+
+  .truth-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .truth h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .truth p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .truth p strong {
+    color: var(--amber);
+    font-weight: 500;
+  }
+
+  /* ── THE NUMBERS ── */
+  .numbers-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .number-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .number-card:hover { background: #1A2A3D; }
+
+  .number-card .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--teal-l);
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .number-card .big.amber { color: var(--amber-l); }
+
+  .number-card .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gray);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ── HOW THE CALL PLAYS ── */
+  .call-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .call-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .call-step {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .call-step:hover { border-color: var(--teal-dim); }
+
+  .step-time {
+    padding: 20px 20px;
+    background: var(--navy);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .step-time .mins {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+    display: block;
+  }
+
+  .step-time .phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .step-content {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .step-content p em {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  /* ── THE LINE TO LAND ── */
+  .lines-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .quote-block {
+    border-left: 3px solid var(--teal);
+    padding: 20px 28px;
+    background: var(--card);
+    margin-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .quote-block:hover { border-left-color: var(--amber); }
+
+  .quote-block .context {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .quote-block blockquote strong {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--teal-l);
+  }
+
+  /* ── MINDSET STRIP ── */
+  .mindset {
+    background: linear-gradient(135deg, var(--teal-dim) 0%, #0A4A35 100%);
+    border: 1px solid var(--teal);
+    padding: 28px 32px;
+    margin-bottom: 52px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .mindset::before {
+    content: '"';
+    position: absolute;
+    right: 24px;
+    top: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--teal);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .mindset-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--teal-l);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .mindset p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--white);
+    max-width: 620px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gray);
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+
+  .footer-right {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--teal-l);
+    font-style: italic;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #111; }
+    body::before { display: none; }
+    .page { padding: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header" style="justify-content:center;">
+    <div class="brand" style="text-align:center;">Air Asset <span>·</span> Investor Briefing <span>·</span> Confidential</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">The opportunity</div>
+    <h1>Airlines own assets<br>they <em>shouldn't.</em><br>We fix that.</h1>
+    <p class="hero-sub">From blankets to galleys — the inflight asset model hasn't changed in 40 years. It's capital-heavy, operationally wasteful, and completely invisible in the data. We are the first company to put a subscription and tracking layer across it.</p>
+  </section>
+
+
+  <!-- HEADLINE -->
+  <div style="text-align:center;padding:28px 0 20px;">
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--white);letter-spacing:-0.01em;">Quality up. <span style="color:var(--teal);">Cost down.</span> <span style="color:var(--amber);">Waste out.</span></div>
+  </div>
+
+  <!-- BROKEN EQUATION -->
+  <div style="background:var(--card);border:1px solid var(--border);margin-bottom:0;">
+    <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:stretch;">
+
+      <!-- LEFT: TODAY'S BROKEN LOOP -->
+      <div style="padding:20px 22px;border-right:1px solid var(--border);">
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:#E05555;letter-spacing:0.2em;margin-bottom:14px;text-transform:uppercase;">Today — the broken equation</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:#E05555;flex-shrink:0;line-height:1.3;">↓</div>
+            <div style="font-size:12px;color:#C08080;line-height:1.4;">Airline presses supplier for <strong style="color:var(--white);">lowest unit cost</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:#E05555;flex-shrink:0;line-height:1.3;">↓</div>
+            <div style="font-size:12px;color:#C08080;line-height:1.4;">Supplier cuts specs to <strong style="color:var(--white);">hit the price point</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:#E05555;flex-shrink:0;line-height:1.3;">↓</div>
+            <div style="font-size:12px;color:#C08080;line-height:1.4;">Blanket quality drops — <strong style="color:var(--white);">fewer wash cycles</strong> before retirement</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:#E05555;flex-shrink:0;line-height:1.3;">↓</div>
+            <div style="font-size:12px;color:#C08080;line-height:1.4;">Passenger receives a <strong style="color:var(--white);">sub-standard product</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:#E05555;flex-shrink:0;line-height:1.3;">↓</div>
+            <div style="font-size:12px;color:#C08080;line-height:1.4;">More blankets purchased — <strong style="color:var(--white);">total cost rises</strong>. Cycle repeats.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE ARROW -->
+      <div style="display:flex;align-items:center;justify-content:center;background:var(--navy);">
+        <div style="font-family:Georgia,serif;font-size:22px;color:var(--teal);">→</div>
+      </div>
+
+      <!-- RIGHT: AIR ASSET VIRTUOUS LOOP -->
+      <div style="padding:20px 22px;">
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:var(--teal);letter-spacing:0.2em;margin-bottom:14px;text-transform:uppercase;">Air Asset — the virtuous loop</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:var(--teal);flex-shrink:0;line-height:1.3;">↑</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.4;">Higher margin funds further <strong style="color:var(--teal-l);">co-innovation</strong> — airline saves more each year</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:var(--teal);flex-shrink:0;line-height:1.3;">↑</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.4;">Fewer blankets sourced — Air Asset's <strong style="color:var(--white);">acquisition cost drops</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:var(--teal);flex-shrink:0;line-height:1.3;">↑</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.4;"><strong style="color:var(--white);">Lifecycle extends</strong> — blankets stop being disposables</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:var(--teal);flex-shrink:0;line-height:1.3;">↑</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.4;">Passenger receives a <strong style="color:var(--white);">better product</strong> on every flight</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="font-size:16px;color:var(--teal);flex-shrink:0;line-height:1.3;">↑</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.4;">We spec for <strong style="color:var(--white);">durability</strong> — quality and lifecycle are the targets, not unit cost</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+  <!-- THREE TRUTHS -->
+  <section class="truths">
+    <div class="truth">
+      <span class="truth-num">01 — The problem</span>
+      <h3>A market hiding in plain sight</h3>
+      <p>No airline CFO can tell you their true annual cost of owning inflight textiles. Procurement is visible. <strong>Loss, laundry, replacement, and admin are not.</strong> The gap is typically 40–60% of total cost — untracked, every year.</p>
+    </div>
+    <div class="truth">
+      <span class="truth-num">02 — The model</span>
+      <h3>Rolls-Royce did it with engines</h3>
+      <p>Power-by-the-hour. Michelin did it with tyres. Philips did it with light. <strong>We do it with every asset on the aircraft.</strong> Airlines subscribe. We source, track, wash, replace, and recycle. <strong>Their CapEx turns into our recurring revenue.</strong></p>
+    </div>
+    <div class="truth">
+      <span class="truth-num">03 — The moat</span>
+      <h3>Data — and co-innovation</h3>
+      <p>Every RFID scan is a billing event, a quality proof, and a fleet insight. <strong>We co-develop products with suppliers</strong> — improving specs to extend lifecycle, reduce waste, and optimise cost. The data and the IP compound together. Neither can be replicated.</p>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers-section">
+    <div class="section-label">Revenue targets — Phase 1 textiles</div>
+    <div class="numbers-grid">
+      <div class="number-card">
+        <span class="big amber">$500K</span>
+        <span class="label">Year 1 · 1 medium client · 31% gross margin</span>
+      </div>
+      <div class="number-card">
+        <span class="big">$1.5M</span>
+        <span class="label">Year 2 · 4 clients total · margin increasing</span>
+      </div>
+      <div class="number-card">
+        <span class="big">$5M</span>
+        <span class="label">Year 3 · 9 clients total · margin increasing</span>
+      </div>
+      <div class="number-card">
+        <span class="big">3yr</span>
+        <span class="label">Minimum contract. Contracted. Inflation-linked. Recurring.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE CREATION ENGINE -->
+  <section class="call-section">
+    <div class="section-label">How value is created and protected</div>
+    <div class="call-flow">
+      <div class="call-step">
+        <div class="step-time">
+          <span class="mins" style="font-size:13px;letter-spacing:0.05em;">Revenue</span>
+          <span class="phase">Model</span>
+        </div>
+        <div class="step-content">
+          <h4>Recurring, contracted, RFID-verified · asset-light</h4>
+          <p>Airlines pay per use cycle, tracked automatically. We source from suppliers — we do not manufacture. Where needed, we co-finance inventory. Minimum usage floors, 3-year contracts, CPI escalation. <em>No invoice disputes — the data is the billing system.</em></p>
+        </div>
+      </div>
+      <div class="call-step">
+        <div class="step-time">
+          <span class="mins" style="font-size:13px;letter-spacing:0.05em;">Moat</span>
+          <span class="phase">Protection</span>
+        </div>
+        <div class="step-content">
+          <h4>Data + co-innovation + shared inventory — all compound</h4>
+          <p>RFID lifecycle data accumulates with every client and cannot be replicated. Co-developed IP is owned by Air Asset. Shared inventory across standardised products means utilisation rises and margin expands as we add clients — <em>without adding capital.</em></p>
+        </div>
+      </div>
+      <div class="call-step">
+        <div class="step-time">
+          <span class="mins" style="font-size:13px;letter-spacing:0.05em;">Channel</span>
+          <span class="phase">+Scale</span>
+        </div>
+        <div class="step-content">
+          <h4>Four channels · four phases · one platform</h4>
+          <p>Airlines direct, catering companies, laundry partners, and aircraft lessors all generate pipeline. Phase 1 textiles expand to dining ware, galley equipment, and full cabin. <em>Same model. Same platform. Four times the revenue per airline.</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION SECTION -->
+  <section class="call-section">
+    <div class="section-label">Model simulation — mid-size full-service carrier · dry rental · blankets only</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.7;">Based on a carrier operating <strong style="color:var(--white);">40,000 blanket loads per day</strong>. Turkish Airlines or Emirates runs 4–5× this volume. Dry rental model: Air Asset supplies and tracks blankets. The airline keeps its existing laundry arrangement — no operational change required to sign.</p>
+
+    <!-- SHARED PARAMETERS -->
+    <div style="background:var(--card);border:1px solid var(--border);padding:16px 20px;margin-bottom:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--teal);margin-bottom:12px;">SHARED OPERATING PARAMETERS</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--gray);letter-spacing:0.1em;margin-bottom:4px;">DAILY LOAD</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);">40,000</div>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--gray);letter-spacing:0.1em;margin-bottom:4px;">WASH CYCLE</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);">3 days</div>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--gray);letter-spacing:0.1em;margin-bottom:4px;">TOTAL POOL</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);">126,000</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:2px;">120k active + 6k buffer (one-time)</div>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--gray);letter-spacing:0.1em;margin-bottom:4px;">ANNUAL USES</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);">14.6M</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:2px;">40k × 365 days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUALITY RATIO -->
+    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--amber);padding:16px 20px;margin-bottom:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--amber);letter-spacing:0.15em;margin-bottom:14px;">WHY QUALITY PAYS</div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="flex:0 0 1px;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;color:#AAA;">$2.00 blanket · 20 uses</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#555;">=</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#CCC;">$0.10<span style="font-size:13px;color:#777;"> / use</span></div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--border);">→</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--teal-l);">$2.50 blanket · 50 uses</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#555;">=</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--teal-l);">$0.05<span style="font-size:13px;color:var(--teal);"> / use</span></div>
+      <div style="flex:1;height:1px;background:var(--border);"></div>
+      <div style="background:var(--navy);padding:8px 14px;border-left:2px solid var(--amber);white-space:nowrap;">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--amber-l);">50% reduction in<br>acquisition cost per use</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:2px;">at +25% unit price · 2.5× lifecycle</div>
+      </div>
+      </div>
+    </div>
+
+    <!-- SCENARIO COLUMNS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px;">
+
+      <!-- SCENARIO A -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid #666;padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#999;margin-bottom:6px;">SCENARIO A — TODAY</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;">Airline purchases blankets</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:18px;">$2.00 · 20-use lifecycle · 60-day lifespan · 5% loss · no RFID · no traceability</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div style="background:var(--navy);padding:10px 12px;border:1px solid var(--border);">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">BLANKET LIFESPAN</div>
+            <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--white);font-weight:700;">60 days</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">20 uses × 3-day cycle</div>
+          </div>
+          <div style="background:var(--navy);padding:10px 12px;border:1px solid var(--border);">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">POOL CYCLES / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--white);font-weight:700;">6.08×</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">365 ÷ 60 days</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:4px;">BLANKETS PURCHASED / YR</div>
+              <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--white);">767K</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">126k pool × 6.08×</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:4px;">ANNUAL BLANKET SPEND</div>
+              <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--white);">$1,533K</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">767K × $2.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#1A0A0A;border:1px solid #5C2020;padding:12px 14px;border-left:3px solid #E05555;margin-bottom:12px;">
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:#E07070;margin-bottom:6px;letter-spacing:0.1em;">LOSS — 100% AT AIRLINE COST · NO TRACEABILITY</div>
+          <p style="font-size:11.5px;color:#C08080;line-height:1.6;margin:0;">Blankets disappear at outstations, in lounges, with handlers. No scan. No data. No dispute possible. The airline absorbs 100% of every lost blanket — including those lost by supply chain partners — because there is no evidence of who lost what.</p>
+        </div>
+
+        <div style="background:#1A0A0A;border:1px solid #5C2020;padding:10px 14px;border-left:3px solid #E05555;">
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:#E07070;margin-bottom:6px;letter-spacing:0.1em;">WASTE LIABILITY · AIRLINE OWNS THIS</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#888;margin-bottom:3px;">VOLUME</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#E07070;">383 tonnes</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">767K × 0.5kg · per year</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#888;margin-bottom:3px;">DISPOSAL COST (LANDFILL)*</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#E07070;">~$57,450</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">383t × $150/t · Scope 3 liability</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #3A1515;padding-top:8px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#888;margin-bottom:3px;">CO₂e FOOTPRINT</div>
+              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:#E07070;">~574 tCO₂e</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6px;color:#555;margin-top:2px;">383t × 1.5 kg CO₂e/kg · landfill estimate</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#888;margin-bottom:3px;">EQUIVALENT TO</div>
+              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:#E07070;">~127 flights</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6px;color:#555;margin-top:2px;">London–New York return · per year</div>
+            </div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:6px;color:#444;margin-top:8px;">*Landfill cost $100–150/t. Incineration $100–300/t. Synthetic textiles emit ~1.5 kg CO₂e/kg in landfill. No circular recovery in purchase model.</div>
+        </div>
+      </div>
+
+      <!-- SCENARIO B -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--teal);padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--teal);margin-bottom:6px;">SCENARIO B — TEXTILE-AS-A-SERVICE</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;">Airline subscribes · pays per use</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:18px;">$2.50 · 50-use lifecycle · 150-day lifespan · 2% loss (RFID-tracked) · supply chain accountability</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div style="background:var(--navy);padding:10px 12px;border:1px solid var(--teal);border-left:2px solid var(--teal);">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:3px;">BLANKET LIFESPAN</div>
+            <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--teal-l);font-weight:700;">150 days</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">50 uses × 3-day cycle</div>
+          </div>
+          <div style="background:var(--navy);padding:10px 12px;border:1px solid var(--teal);border-left:2px solid var(--teal);">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:3px;">POOL CYCLES / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--teal-l);font-weight:700;">2.43×</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">365 ÷ 150 days</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:4px;">BLANKETS SOURCED / YR</div>
+              <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--teal-l);">307K</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">126k × 2.43× · Air Asset bears</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:4px;">AIR ASSET BLANKET COST</div>
+              <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--teal-l);">$767K</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">307K × $2.50</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#0A1E14;border:1px solid var(--teal);padding:12px 14px;border-left:3px solid var(--teal);margin-bottom:12px;">
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:6px;letter-spacing:0.1em;">LOSS — SUPPLY CHAIN ACCOUNTABILITY VIA RFID</div>
+          <p style="font-size:11.5px;color:#B0C4D8;line-height:1.6;margin:0;">Blankets are scanned in and out of laundry facilities (soiled and clean sides) and airline warehouse facilities (soiled and clean sides). Every movement is timestamped and attributed. If a laundry operator receives 10,000 blankets and returns 9,500 — the data shows exactly where 500 were lost and who is responsible. The cost of loss shifts to the party that caused it. Air Asset absorbs the residual 2% contractually.</p>
+        </div>
+
+        <div style="background:#0A1E14;border:1px solid var(--teal);padding:10px 14px;border-left:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--teal);margin-bottom:6px;letter-spacing:0.1em;">WASTE LIABILITY · AIRLINE</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:3px;">DISPOSAL COST</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--teal-l);">Zero</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">collect → restock → recycle</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:3px;">CIRCULAR CLAIM†</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--teal-l);">Certified</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">auditable · Scope 3 = zero</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #0F3020;padding-top:8px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:3px;">CO₂e FOOTPRINT</div>
+              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--teal-l);">~0 tCO₂e</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:2px;">circular recovery · no landfill · no incineration</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:3px;">SCOPE 3 SAVING</div>
+              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--teal-l);">574 tCO₂e</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:2px;">auditable · reportable · certified†</div>
+            </div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--teal-dim);margin-top:8px;">†Certified circular claim based on Air Asset material specifications — mono-material polyester or wool blend, designed for end-of-life recyclability. Certification obtained per product specification.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECONOMIC CASE -->
+    <div style="background:#0A1E14;border:1px solid var(--teal);padding:18px 20px;margin-bottom:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;font-weight:700;color:var(--teal-l);letter-spacing:0.15em;margin-bottom:16px;background:#061410;padding:8px 12px;border-left:3px solid var(--teal);">THE ECONOMIC CASE — BUILT AROUND COST PER USE</div>
+
+      <!-- COST PER USE HERO -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:12px;">
+        <div style="background:#111D2B;padding:16px;border:1px solid #1D3450;border-bottom:3px solid #555;">
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:#888;letter-spacing:0.1em;margin-bottom:6px;">AIRLINE · COST PER USE TODAY</div>
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#BBB;line-height:1;">$0.105</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:#666;margin-top:6px;">$1,533K ÷ 14.6M uses</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:#666;margin-top:2px;">5% unrecovered loss · no tracking · no data</div>
+        </div>
+        <div style="background:#111D2B;padding:16px;border:1px solid var(--teal);border-bottom:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--teal);letter-spacing:0.1em;margin-bottom:6px;">AIR ASSET · FEE PER USE</div>
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--teal-l);line-height:1;">$0.080</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:6px;">fixed across all 3 years · all-in rate</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:2px;">blanket · RFID readers · software · tags · margin</div>
+          <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal-dim);margin-top:6px;border-top:1px solid var(--border);padding-top:5px;">Via channel partners: airline pays a modest premium · Air Asset rate unchanged · partner earns distribution margin against a volume commitment</div>
+        </div>
+        <div style="background:#111D2B;padding:16px;border:1px solid var(--amber);border-bottom:3px solid var(--amber);">
+          <div style="font-family:'DM Mono',monospace;font-size:7.5px;color:var(--amber);letter-spacing:0.1em;margin-bottom:6px;">AIRLINE · SAVING PER USE</div>
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--amber-l);line-height:1;">$0.025</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:6px;">24% cheaper · fixed from day 1</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-top:2px;">× 14.6M uses = $365K saved / yr</div>
+        </div>
+      </div>
+
+      <!-- ANNUAL TOTALS — 2 clean rows -->
+      <div style="margin-bottom:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:2px;">
+          <div style="background:#111D2B;padding:14px 16px;border:1px solid #1D3450;border-top:2px solid #555;">
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#888;letter-spacing:0.08em;margin-bottom:5px;">AIRLINE ACQUISITION COST / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#AAA;">$1,533K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:#555;margin-top:3px;">767K blankets × $2.00 · purchase model</div>
+          </div>
+          <div style="background:#111D2B;padding:14px 16px;border:1px solid #1D3450;border-top:2px solid var(--teal);">
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);letter-spacing:0.08em;margin-bottom:5px;">AIR ASSET ACQUISITION COST / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--teal-l);">$767K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:3px;">307K blankets × $2.50 · borne by Air Asset</div>
+          </div>
+          <div style="background:#111D2B;padding:14px 16px;border:1px solid #1D3450;border-top:2px solid var(--teal);">
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);letter-spacing:0.08em;margin-bottom:5px;">AIRLINE PAYS AIR ASSET / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--teal-l);">$1,168K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:3px;">14.6M uses × $0.08 · fixed all-in rate</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+          <div style="background:#111D2B;padding:14px 16px;border:1px solid var(--amber);border-top:2px solid var(--amber);">
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--amber);letter-spacing:0.08em;margin-bottom:5px;">AIRLINE SAVING / YR</div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--amber-l);">$365K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:3px;">24% saving · blankets only · + $57K waste disposal avoided · from day 1</div>
+          </div>
+          <div style="background:#111D2B;padding:14px 16px;border:1px solid #1D3450;border-top:2px solid #22C55E;">
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#22C55E;letter-spacing:0.08em;margin-bottom:5px;">AIR ASSET GROSS MARGIN / YR · PER AIRLINE</div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#86EFAC;">$359K <span style="font-size:14px;color:#22C55E;">· 31%</span></div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:var(--gray);margin-top:3px;">Year 1 gross margin · grows to 62% by Year 3 as lifecycle extends</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BREAK-EVEN LINE -->
+      <div style="background:#0D1A10;border:1px solid #1D6E35;padding:12px 16px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-family:'Courier New',monospace;font-size:7px;color:#22C55E;letter-spacing:0.15em;margin-bottom:4px;">BREAK-EVEN LIFECYCLE</div>
+          <div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#86EFAC;line-height:1;">34 uses</div>
+          <div style="font-family:'Courier New',monospace;font-size:6.5px;color:var(--gray);margin-top:3px;">below this, gross margin goes negative at $0.08/use</div>
+        </div>
+        <div>
+          <div style="font-family:'Courier New',monospace;font-size:7px;color:#22C55E;letter-spacing:0.15em;margin-bottom:4px;">YEAR 1 SAFETY MARGIN</div>
+          <div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#86EFAC;line-height:1;">+47%</div>
+          <div style="font-family:'Courier New',monospace;font-size:6.5px;color:var(--gray);margin-top:3px;">50-use target vs 34-use break-even</div>
+        </div>
+        <div>
+          <div style="font-family:'Courier New',monospace;font-size:7px;color:#22C55E;letter-spacing:0.15em;margin-bottom:4px;">FULL RFID COST / USE</div>
+          <div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#86EFAC;line-height:1;">$0.0054</div>
+          <div style="font-family:'Courier New',monospace;font-size:6.5px;color:var(--gray);margin-top:3px;">readers + software + tags + labour · all-in</div>
+        </div>
+      </div>
+      <!-- FROM GROSS TO OPERATING — HEADCOUNT RAMP + BRIDGE -->
+      <div style="background:#061410;border:1px solid #1D3450;padding:14px 16px;margin-bottom:12px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:#22C55E;letter-spacing:0.15em;margin-bottom:12px;">FROM GROSS MARGIN TO OPERATING PROFIT — WITH HEADCOUNT RAMP</div>
+
+        <!-- HEADCOUNT RAMP -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:10px;">
+          <div style="background:#0A1810;border:1px solid #1D3A20;padding:10px 12px;">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:#22C55E;margin-bottom:6px;letter-spacing:0.1em;">YEAR 1 · 1–2 CLIENTS</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Team</div>
+            <div style="font-size:12px;color:var(--white);font-weight:600;margin-bottom:4px;">4 FTE · $30K/mo</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Total opex / yr</div>
+            <div style="font-size:12px;color:#86EFAC;font-weight:600;margin-bottom:4px;">$560K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Op. profit (1 client)</div>
+            <div style="font-size:12px;color:#E07070;font-weight:600;">−$201K loss</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:#444;margin-top:6px;">Founder handles client relationships. Opex breakeven at 2 clients.</div>
+          </div>
+          <div style="background:#0A1810;border:1px solid #1D3A20;padding:10px 12px;">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:#22C55E;margin-bottom:6px;letter-spacing:0.1em;">YEAR 2 · 3–5 CLIENTS</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Team</div>
+            <div style="font-size:12px;color:var(--white);font-weight:600;margin-bottom:4px;">5 FTE · +1 client director</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Total opex / yr</div>
+            <div style="font-size:12px;color:#86EFAC;font-weight:600;margin-bottom:4px;">$680K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Op. profit (4 clients)</div>
+            <div style="font-size:12px;color:#86EFAC;font-weight:600;">+$1,748K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:#444;margin-top:6px;">Client director takes airline accounts. Founder moves to growth and investor.</div>
+          </div>
+          <div style="background:#0A1810;border:1px solid #1D3A20;padding:10px 12px;">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:#22C55E;margin-bottom:6px;letter-spacing:0.1em;">YEAR 3 · 6–9 CLIENTS</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Team</div>
+            <div style="font-size:12px;color:var(--white);font-weight:600;margin-bottom:4px;">6 FTE · +1 ops coordinator</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Total opex / yr</div>
+            <div style="font-size:12px;color:#86EFAC;font-weight:600;margin-bottom:4px;">$776K</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">Op. profit (9 clients)</div>
+            <div style="font-size:12px;color:#86EFAC;font-weight:600;">+$5,740K · 55% margin</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6px;color:#444;margin-top:6px;">Ops coordinator handles 36 laundry/warehouse locations. RFID automates the rest.</div>
+          </div>
+        </div>
+
+        <!-- PROFITABILITY BRIDGE -->
+        <div style="border-top:1px solid #1D3A20;padding-top:10px;">
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:#22C55E;letter-spacing:0.15em;margin-bottom:10px;">PROFITABILITY BRIDGE — YEAR 1 TO YEAR 3</div>
+          <div style="display:flex;align-items:flex-end;gap:3px;height:80px;margin-bottom:6px;">
+            <!-- Y1 loss bar (negative, shown going down) -->
+            <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#E07070;margin-bottom:2px;">−$201K</div>
+              <div style="width:100%;background:#3A1515;height:18px;border:1px solid #E05555;display:flex;align-items:center;justify-content:center;">
+                <div style="font-family:'DM Mono',monospace;font-size:6px;color:#E07070;">LOSS</div>
+              </div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:#444;align-self:center;">→</div>
+            <!-- Y1 exit bar -->
+            <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#86EFAC;margin-bottom:2px;">$518K</div>
+              <div style="width:100%;background:#0A2518;height:22px;border:1px solid #22C55E;display:flex;align-items:center;justify-content:center;">
+                <div style="font-family:'DM Mono',monospace;font-size:6px;color:#86EFAC;">2 clients</div>
+              </div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:#444;align-self:center;">→</div>
+            <!-- Y2 bars -->
+            <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#86EFAC;margin-bottom:2px;">$1,748K</div>
+              <div style="width:100%;background:#0A2518;height:40px;border:1px solid #22C55E;display:flex;align-items:center;justify-content:center;">
+                <div style="font-family:'DM Mono',monospace;font-size:6px;color:#86EFAC;">4 clients</div>
+              </div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:#444;align-self:center;">→</div>
+            <!-- Y3 bar -->
+            <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#86EFAC;margin-bottom:2px;">$5,740K</div>
+              <div style="width:100%;background:#0A2518;height:80px;border:1px solid #22C55E;display:flex;align-items:center;justify-content:center;">
+                <div style="font-family:'DM Mono',monospace;font-size:6px;color:#86EFAC;">9 clients</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:3px;">
+            <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:6px;color:#666;">Y1 · 1 client</div>
+            <div style="width:12px;"></div>
+            <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:6px;color:#666;">Y1 exit · 2</div>
+            <div style="width:12px;"></div>
+            <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:6px;color:#666;">Y2 · 4 clients</div>
+            <div style="width:12px;"></div>
+            <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:6px;color:#666;">Y3 · 9 clients</div>
+          </div>
+        </div>
+
+        <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:#444;margin-top:10px;border-top:1px solid #1A2A1A;padding-top:8px;">Gross margin = revenue minus blanket and RFID costs per airline. Operating profit = total gross margin minus team, travel and marketing opex. Opex breakeven: 2 clients at Y1 opex of $560K and $359K gross margin each. Year 2 op. profit: 4 × $607K − $680K. Year 3: 9 × $724K − $776K. Headcount grows from 4 to 6 as client count scales — RFID automation means we do not add headcount linearly.</div>
+      </div>
+      <p style="font-size:11.5px;color:var(--gray);line-height:1.65;border-top:1px solid var(--teal-dim);padding-top:12px;margin:0;">The airline saves $365K/yr from day 1 on blanket procurement alone — a 24% reduction. Adding waste disposal avoided ($57K) and procurement administration eliminated, the total economic case is materially stronger. <strong style="color:var(--white);">The cost-per-use comparison is the argument. Everything else is upside.</strong></p>
+    </div>
+
+    <!-- MARGIN RAMP -->
+    <div style="background:var(--card);border:1px solid var(--border);padding:16px 20px;margin-bottom:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;font-weight:700;color:var(--white);letter-spacing:0.15em;margin-bottom:14px;background:var(--navy);padding:8px 12px;border-left:3px solid var(--teal);">MARGIN PROGRESSION — AS LIFECYCLE IMPROVES THROUGH CO-INNOVATION</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;">
+        <div style="background:var(--navy);padding:14px 16px;border-left:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);margin-bottom:10px;">YEAR 1</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+            <div style="background:var(--navy);padding:14px 16px;border-left:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);margin-bottom:10px;">YEAR 1</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">LIFECYCLE</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">50 uses</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">FIXED RATE / USE</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">$0.080</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">COST / USE (full RFID)</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">$0.0554</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:2px;">GROSS MARGIN</div>
+              <div style="font-size:20px;color:var(--teal-l);font-weight:800;">31%</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">REVENUE / YR</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$1,168K</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:2px;">GROSS PROFIT / YR</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$359K</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">airline saves $365K vs today from day 1</div>
+        </div>
+        <div style="background:var(--navy);padding:14px 16px;border-left:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);margin-bottom:10px;">YEAR 2</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">LIFECYCLE</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">75 uses</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">FIXED RATE / USE</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">$0.080</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">COST / USE (full RFID)</div>
+              <div style="font-size:13px;color:var(--white);font-weight:600;">$0.0384</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:2px;">GROSS MARGIN</div>
+              <div style="font-size:20px;color:var(--teal-l);font-weight:800;">52%</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">REVENUE / YR</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$1,168K</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--teal);margin-bottom:2px;">GROSS PROFIT / YR</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$607K</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">rate unchanged · airline saves $365K · gross margin nearly doubles</div>
+        </div>
+        <div style="background:var(--navy);padding:14px 16px;border-left:3px solid var(--teal);">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);margin-bottom:10px;">YEAR 3+</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">LIFECYCLE</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">100 uses</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">FIXED RATE / USE</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$0.080</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">COST / USE (full RFID)</div>
+              <div style="font-size:13px;color:var(--teal-l);font-weight:600;">$0.0304</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--amber);margin-bottom:2px;">GROSS MARGIN</div>
+              <div style="font-size:20px;color:var(--amber-l);font-weight:800;">62%</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-bottom:2px;">REVENUE / YR</div>
+              <div style="font-size:13px;color:var(--amber-l);font-weight:600;">$1,168K</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--amber);margin-bottom:2px;">GROSS PROFIT / YR</div>
+              <div style="font-size:13px;color:var(--amber-l);font-weight:600;">$724K</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">rate unchanged · airline saves $365K · gross margin triples from Y1</div>
+        </div>
+      </div>
+
+      <!-- DISTRIBUTOR MARGIN NOTE -->
+      <div style="background:#0D1A10;border:1px solid #1D6E35;border-left:3px solid #22C55E;padding:14px 18px;margin-top:2px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:#22C55E;letter-spacing:0.15em;margin-bottom:8px;">WHY WE TAKE A LOWER MARGIN ON CHANNEL DEALS — A DELIBERATE CHOICE</div>
+        <p style="font-size:12px;color:#B0C4D8;line-height:1.7;margin:0;">Channel deals (catering, laundry, lessors) carry a lower margin — leaving room for the partner's own distributor margin. <strong style="color:var(--white);">This is not a concession. It is a customer acquisition decision.</strong> One channel partner gives us access to their entire airline portfolio. The margin shared is recovered many times over in volume and speed.</p>
+      </div>
+
+      <p style="font-size:11px;color:var(--gray);line-height:1.6;margin-top:10px;border-top:1px solid var(--border);padding-top:10px;">The rate is fixed at $0.08/use across all three years. The airline saves $365K/yr from day 1. Air Asset's gross margin compounds as co-innovation extends the blanket lifecycle from 50 to 75 to 100 uses — same revenue, falling cost. Gross margin grows from 31% to 62%. Operating profit (after team and marketing opex) reaches $5.7M at 9 clients in Year 3. No price increases required.</p>
+    </div>
+
+    <!-- INVENTORY FINANCING -->
+    <div style="background:var(--card);border:1px solid var(--border);padding:16px 20px;margin-bottom:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;font-weight:700;color:var(--white);letter-spacing:0.15em;margin-bottom:14px;background:var(--navy);padding:8px 12px;border-left:3px solid #7B6FDB;">INVENTORY FINANCING — TWO PATHS TO LAUNCH</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+        <div style="background:var(--navy);padding:14px 16px;border-left:3px solid #7B6FDB;">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:#B0A8F0;margin-bottom:10px;">PATH 1 — AIR ASSET OWNS INVENTORY</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">UPFRONT CAPITAL / AIRLINE</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#B0A8F0;">$315,000</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">126k × $2.50</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">2 AIRLINES</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#B0A8F0;">$630,000</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">investor capital funds this</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px;">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">PAYBACK PERIOD</div>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#B0A8F0;">~18 months</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">$315k ÷ $204,400 gross profit at maturity</div>
+          </div>
+          <p style="font-size:11px;color:var(--gray);line-height:1.55;margin:0;">Full margin. Full control. Inventory on balance sheet. Requires investor capital. Strongest control over quality and lifecycle.</p>
+        </div>
+        <div style="background:var(--navy);padding:14px 16px;border-left:3px solid #E8956B;">
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:#E8956B;margin-bottom:10px;">PATH 2 — MANUFACTURER RENTS TO AIR ASSET</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">UPFRONT CAPITAL / AIRLINE</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#E8956B;">~$0</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">manufacturer holds inventory</div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">MARGIN IMPACT</div>
+              <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#E8956B;">~12–15%</div>
+              <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);">manufacturer takes 5–8% cut</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px;">
+            <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:3px;">SCALE POTENTIAL</div>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#E8956B;">Unlimited</div>
+            <div style="font-family:'DM Mono',monospace;font-size:6.5px;color:var(--gray);margin-top:2px;">add airlines without adding capital</div>
+          </div>
+          <p style="font-size:11px;color:var(--gray);line-height:1.55;margin:0;">No balance sheet exposure. Manufacturer earns from usage — structurally aligned. Margin compresses slightly; capital requirement disappears entirely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RFID INSIGHTS SECTION -->
+  <section class="call-section">
+    <div class="section-label">What RFID unlocks — where assets get lost, who bears the cost, and what the data reveals</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.7;">Every scan at a laundry facility or airline warehouse is a timestamped, attributed data event. Across 14.6M uses per year, per airline, the RFID layer does something no supplier does today: it shows exactly where assets disappear and makes the responsible party accountable. These are the insights Air Asset delivers.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:2px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--teal);padding:20px 18px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);letter-spacing:0.15em;margin-bottom:2px;">QUALITY &amp; CONDITION</div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">🔄</span><span style="font-size:12.5px;color:var(--white);">Wash cycle count &amp; retirement threshold</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">📅</span><span style="font-size:12.5px;color:var(--white);">First &amp; last wash date per asset</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">⚠️</span><span style="font-size:12.5px;color:var(--white);">Damage &amp; quality flag triggers</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">✅</span><span style="font-size:12.5px;color:var(--white);">Certified wash compliance — auditable</span></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid #7B6FDB;padding:20px 18px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:#7B6FDB;letter-spacing:0.15em;margin-bottom:2px;">OPERATIONS &amp; LOGISTICS</div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">📍</span><span style="font-size:12.5px;color:var(--white);">Real-time location: aircraft / laundry / warehouse</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">✈️</span><span style="font-size:12.5px;color:var(--white);">Last flight loaded &amp; aircraft tail number</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">⏱️</span><span style="font-size:12.5px;color:var(--white);">Turnaround time &amp; laundry dwell time</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">🚨</span><span style="font-size:12.5px;color:var(--white);">Missing asset alert — not scanned at return</span></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--amber);padding:20px 18px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--amber);letter-spacing:0.15em;margin-bottom:2px;">FINANCIAL &amp; ESG</div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">💳</span><span style="font-size:12.5px;color:var(--white);">Usage-based billing — exact, no disputes</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">📉</span><span style="font-size:12.5px;color:var(--white);">Loss rate per route &amp; per aircraft tail</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">🌿</span><span style="font-size:12.5px;color:var(--white);">Scope 3 dataset — water, energy, CO₂e per unit</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:18px;">♻️</span><span style="font-size:12.5px;color:var(--white);">Recycling date &amp; batch volume — certified</span></div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--teal);padding:14px 18px;margin-top:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);letter-spacing:0.15em;margin-bottom:8px;">THE COMPOUNDING DATA ADVANTAGE</div>
+      <p style="font-size:12.5px;color:#B0C4D8;line-height:1.7;margin:0;">After 12 months across two airlines, Air Asset holds route-level consumption data, seasonal usage patterns, and asset lifecycle benchmarks that no supplier or airline has ever compiled. <strong style="color:var(--white);">This dataset cannot be purchased or replicated — it can only be accumulated.</strong> Every new client makes it more valuable. Every year it deepens the competitive moat.</p>
+    </div>
+  </section>
+
+  <!-- DATA NOTE -->
+  <section class="call-section">
+    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid #22C55E;padding:16px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="font-family:'DM Mono',monospace;font-size:8px;color:#22C55E;letter-spacing:0.15em;white-space:nowrap;">DATA · SECOND REVENUE STREAM</div>
+      <div style="flex:1;height:1px;background:var(--border);min-width:20px;"></div>
+      <div style="font-size:12.5px;color:var(--gray);line-height:1.6;max-width:580px;">The RFID dataset is included in TaaS. A premium intelligence tier — network benchmarking, route analytics, full ESG reporting pack — is available at <strong style="color:var(--white);">$15–30K/yr per airline</strong>. At 10 clients: <strong style="color:#86EFAC;">$150–300K additional revenue at ~90% margin.</strong> The dataset also has long-term licensing potential to suppliers, ESG data providers, and researchers. Air Asset retains full data ownership in all contracts.</div>
+    </div>
+  </section>
+
+
+  <!-- KEY QUESTIONS -->
+  <section class="lines-section">
+    <div class="section-label">Key questions</div>
+    <style>
+      .faq { border:1px solid var(--border); margin-bottom:2px; overflow:hidden; }
+      .faq summary { list-style:none; display:flex; justify-content:space-between; align-items:center;
+        padding:14px 18px; cursor:pointer; background:var(--card); gap:14px; }
+      .faq summary::-webkit-details-marker { display:none; }
+      .faq summary:hover { background:#1A2A3A; }
+      .faq-q { font-family:'Playfair Display',serif; font-size:14px; font-style:italic; color:var(--white); line-height:1.4; flex:1; }
+      .faq-icon { font-family:'DM Mono',monospace; font-size:18px; color:var(--teal); flex-shrink:0; transition:transform 0.2s; }
+      details[open] .faq-icon { transform:rotate(45deg); }
+      .faq-body { padding:14px 18px 18px; border-top:1px solid var(--border); background:var(--card); }
+      .faq-cat { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.15em; color:var(--teal); text-transform:uppercase; margin-bottom:8px; }
+      .faq-body p { font-size:12.5px; color:var(--gray); line-height:1.75; }
+      .faq-body strong { color:var(--white); font-weight:500; }
+    </style>
+
+    <details class="faq">
+      <summary><span class="faq-q">"Who else is doing this — and if no one is, why not?"</span><span class="faq-icon">+</span></summary>
+      <div class="faq-body">
+        <div class="faq-cat">Competition</div>
+        <p>No one does the full model. Manufacturers profit from volume replacement — a longer-lifecycle product cannibalises their own revenue. Laundry operators wash but never own the asset. <strong>The gap is a structural conflict of interest for everyone in the market. We are not constrained by it.</strong></p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="faq-q">"The rate is fixed at $0.08. Your gross margin triples as lifecycle improves. Why would a CFO sign a contract that becomes more profitable for you every year?"</span><span class="faq-icon">+</span></summary>
+      <div class="faq-body">
+        <div class="faq-cat">Commercial model</div>
+        <p>The airline's saving is locked in from day one — $365K per year regardless of what happens to our cost. The lifecycle improvement is only possible because we own the asset and invest in co-innovation. <strong>The rate lock is not a trap. It is the mechanism that funds the improvement that benefits them.</strong></p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="faq-q">"What stops dnata or SATS from building this themselves?"</span><span class="faq-icon">+</span></summary>
+      <div class="faq-body">
+        <div class="faq-cat">Competition</div>
+        <p>Holding inventory on balance sheet across multiple airline clients simultaneously is not their business model. More importantly — <strong>we are building them as channel partners. By the time they could replicate this, we will have the data, the contracts, and the certified product they cannot match.</strong></p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="faq-q">"Downside — lifecycle reaches 40 uses, not 50. What does the model look like?"</span><span class="faq-icon">+</span></summary>
+      <div class="faq-body">
+        <div class="faq-cat">Risk</div>
+        <p>At 40 uses: cost = $0.068/use. At $0.08 rate, gross margin ≈ 15%. Thin but positive. Airline still saves. Break-even is 34 uses — we have a 47% safety margin above it. <strong>The downside is a slower Year 1, not a broken model.</strong> A lifecycle guarantee clause adjusts the rate proportionally if we miss the target.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="faq-q">"What is your exit — who acquires this and at what multiple?"</span><span class="faq-icon">+</span></summary>
+      <div class="faq-body">
+        <div class="faq-cat">Returns</div>
+        <p>Three natural acquirers: dnata or SATS (add asset management and data to airline relationships); a textile services conglomerate (Berendsen, Lindström) expanding into aviation subscription; or PE roll-up of B2B aviation services. Target Series A at $5M ARR, exit at $15–20M ARR. <strong>B2B subscription at 5–8× revenue: $75–120M exit at $15M ARR.</strong></p>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- INVESTMENT -->
+  <section class="call-section">
+    <div class="section-label">Investment</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:2px;">
+
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--teal);padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--teal);letter-spacing:0.15em;margin-bottom:10px;">EQUITY</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--teal-l);margin-bottom:4px;">$800K</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:12px;">$5M pre-money · 14% dilution</div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">RFID infrastructure · 2 airlines</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">12 months operations · team + marketing</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Certifications and platform</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid #7B6FDB;padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:#7B6FDB;letter-spacing:0.15em;margin-bottom:10px;">CONVERTIBLE NOTE 1</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#B0A8F0;margin-bottom:4px;">TBC</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:12px;">20% discount · $8M cap · 18mo maturity</div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#7B6FDB;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Runway buffer · months 13–18</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#7B6FDB;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Series A preparation</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#7B6FDB;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Converts at next round at discount</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid #E8956B;padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:8px;color:#E8956B;letter-spacing:0.15em;margin-bottom:10px;">CONVERTIBLE NOTE 2</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#F0B090;margin-bottom:4px;">TBC</div>
+        <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gray);margin-bottom:12px;">15% discount · $9M cap · 12mo maturity</div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#E8956B;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Client inventory — only if supplier financing unavailable</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#E8956B;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Secured against contracted airline revenue</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#E8956B;margin-top:4px;flex-shrink:0;"></div>
+            <div style="font-size:11.5px;color:var(--gray);">Repays within 12 months from fees</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--teal);padding:12px 18px;">
+      <p style="font-size:12px;color:var(--gray);line-height:1.7;margin:0;">The equity tranche funds the proof point — RFID infrastructure and 12 months of operations. The business reaches operating breakeven at 2 clients, before equity is fully deployed. Convertible notes fund the buffer and inventory if needed — both repay or convert before Series A. <strong style="color:var(--white);">The investor capital funds the proof, not the scale.</strong></p>
+    </div>
+  </section>
+
+    <!-- CLOSING WITH IMPACT -->
+  <div class="mindset">
+    <div class="mindset-label">Why now. Why us.</div>
+    <p>The subscription economy has already transformed engines, uniforms, and tyres. The model is proven — pay per use, transfer the asset risk, let the specialist manage the lifecycle.</p>
+    <p style="margin-top:16px;">Inflight assets are the last major cabin category where airlines still own what they shouldn't. Not because the model doesn't work here. Because no one has built the operational infrastructure to make it work — until now.</p>
+    <p style="margin-top:16px;"><em>The model is proven. The market is ready. We are the execution.</em></p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      Air Asset  ·  Confidential  ·  2026<br>
+      Manage · Supply · Fund
+    </div>
+    <div class="footer-right" style="font-size:16px;font-weight:700;font-style:normal;letter-spacing:-0.01em;">
+      Better assets.<br><span style="color:var(--teal);">Better economics.</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
